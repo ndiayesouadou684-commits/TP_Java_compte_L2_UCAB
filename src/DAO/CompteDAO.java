@@ -1,15 +1,18 @@
+package DAO;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import model.compte;
 import config.Connexion;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 public class CompteDAO {
 
     // 1. AJOUTER UN COMPTE (CREATE)
     public void ajouter(compte c) {
 
         String sql = "INSERT INTO compte "
-                + "(numero, solde, proprietaire_id) "
+                + "(numero, solde, proprietaires_id) "
                 + "VALUES (?, ?, ?)";
 
         try (Connection con = Connexion.ouvrir();
@@ -17,14 +20,15 @@ public class CompteDAO {
 
             ps.setString(1, c.getNumero());
             ps.setDouble(2, c.getSolde());
-            ps.setInt(3, c.getId_proprietaires());
+            ps.setInt(3, c.getProprietaires_id());
 
             ps.executeUpdate();
 
             System.out.println("Compte ajouté avec succès !");
 
         } catch (SQLException e) {
-            e.printStackTrace();
+//            e.printStackTrace();
+            System.out.println("Erreur ajoute :"+ e.getMessage());
         }
     }
 
@@ -44,7 +48,7 @@ public class CompteDAO {
                 compte c = new compte(
                         rs.getString("numero"),
                         rs.getDouble("solde"),
-                        rs.getInt("proprietaire_id")
+                        rs.getInt("proprietaires_id")
                 );
 
                 comptes.add(c);
@@ -74,7 +78,7 @@ public class CompteDAO {
                     return new compte(
                             rs.getString("numero"),
                             rs.getDouble("solde"),
-                            rs.getInt("proprietaire_id")
+                            rs.getInt("proprietaires_id")
                     );
                 }
             }
@@ -126,16 +130,16 @@ public class CompteDAO {
     }
 
     // 6. BONUS : LISTER LES COMPTES D'UN PROPRIETAIRE
-    public List<compte> listerParProprietaire(int proprietaireId) {
+    public List<compte> listerParProprietaire(int proprietaires_Id) {
 
         List<compte> comptes = new ArrayList<>();
 
-        String sql = "SELECT * FROM compte WHERE proprietaire_id = ?";
+        String sql = "SELECT * FROM compte WHERE proprietaires_id = ?";
 
         try (Connection con = Connexion.ouvrir();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setInt(1, proprietaireId);
+            ps.setInt(1, proprietaires_Id);
 
             try (ResultSet rs = ps.executeQuery()) {
 
@@ -144,7 +148,7 @@ public class CompteDAO {
                     compte c = new compte(
                             rs.getString("numero"),
                             rs.getDouble("solde"),
-                            rs.getInt("proprietaire_id")
+                            rs.getInt("proprietaires_id")
                     );
 
                     comptes.add(c);

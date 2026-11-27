@@ -3,21 +3,24 @@ package model;
 public class compte {
     private String numero;
     private double solde;
-    private int id_proprietaires;
+    private int proprietaires_id;
 
-   public compte(String numero,double solde,int id_proprietaires){
+   public compte(String numero,double solde,int proprietaires_id
+   ){
        this.numero = numero;
        this.solde = solde;
-       this.id_proprietaires = id_proprietaires;
+       this.proprietaires_id = proprietaires_id;
    }
-   public String getNumero(){
+   public String getNumero()
+   {
        return numero;
    }
    public double getSolde(){
        return solde;
    }
-   public int getId_proprietaires(){
-       return id_proprietaires;
-   }
+   public int getProprietaires_id() {
 
+       return proprietaires_id;
+
+   }
 }
